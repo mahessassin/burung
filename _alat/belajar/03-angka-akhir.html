@@ -1,0 +1,139 @@
+slug: tanda-angka-konsonan-akhir
+nama: Tanda angka dan konsonan akhir
+label: angka
+nama_panjang: Tanda angka untuk mengulang konsonan, dan konsonan akhir yang tidak ditulis
+judul: Tanda Angka dan Konsonan Akhir dalam Aksara Burung
+deskripsi: Pelajaran 3 belajar aksara Burung: tanda angka untuk konsonan yang berulang seperti kaki dan kuku, konsonan akhir dan h yang tidak ditulis, cara membaca Makassar dan Takalar, dan latihan interaktif. Gratis.
+ajarkan: Tanda angka dan konsonan akhir dalam aksara Burung
+ringkas: Tanda yang mirip angka 2 untuk konsonan yang berulang, dan konsonan penutup suku kata yang tidak ditulis.
+h1: Tanda angka dan konsonan akhir
+lead: Dua ciri yang membuat tulisan aksara Burung ringkas: <b>tanda angka</b> <span class="aks">𑻲</span> untuk konsonan yang berulang, dan <b>konsonan akhir yang tidak ditulis</b>.
+=== isi
+  <section>
+    <h2>Tanda angka</h2>
+    <p>Bila suku kata berikutnya dalam satu kata diawali <b>konsonan yang sama</b>, konsonan kedua itu diganti tanda angka. Kebiasaannya mirip menulis angka 2 untuk kata ulang, dan bentuk tandanya memang berasal dari angka 2 Arab. Tanda angka bisa diberi tanda vokal seperti huruf biasa.</p>
+    <div class="kata-baris">
+      <span class="kata" data-w="kaki" data-sorot="𑻲"><i>ka<mark>k</mark>i</i></span>
+      <span class="kata" data-w="kuku" data-sorot="𑻲"><i>ku<mark>k</mark>u</i></span>
+      <span class="kata" data-w="pipi" data-sorot="𑻲"><i>pi<mark>p</mark>i</i></span>
+      <span class="kata" data-w="lalu" data-sorot="𑻲"><i>la<mark>l</mark>u</i></span>
+      <span class="kata" data-w="mama" data-sorot="𑻲"><i>ma<mark>m</mark>a</i></span>
+    </div>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Susunan</th></tr></thead>
+      <tbody>
+        <tr><td><i>kaki</i></td><td class="aks" data-aks="kaki"></td><td>ka · angka + tanda i</td></tr>
+        <tr><td><i>kuku</i></td><td class="aks" data-aks="kuku"></td><td>ka + tanda u · angka + tanda u</td></tr>
+        <tr><td><i>buku</i></td><td class="aks" data-aks="buku"></td><td>ba + tanda u · ka + tanda u (konsonannya berbeda)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Yang tidak ditulis</h2>
+    <div class="aturan">
+      <div><h3><span class="no">1</span>Konsonan akhir</h3><p>Seperti Lontara, aksara Burung tidak punya virama. Konsonan penutup suku kata, termasuk <i>ng</i>, <i>n</i>, dan hentian glotal, tidak ditulis. Konsonan rangkap ditulis sekali.</p></div>
+      <div><h3><span class="no">2</span>Bunyi <i>h</i></h3><p>Tidak ada huruf <i>ha</i>. <i>H</i> di akhir suku kata dilewati, misalnya <i>rumah</i> menjadi <span class="aks" data-aks="rumah"></span>, dan vokal sesudah <i>h</i> memakai huruf a, misalnya <i>mahal</i>: <span class="aks" data-aks="mahal"></span>.</p></div>
+    </div>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Yang tertulis</th></tr></thead>
+      <tbody>
+        <tr><td><i>Makassar</i></td><td class="aks" data-aks="Makassar"></td><td>ma · ka · sa</td></tr>
+        <tr><td><i>Takalar</i></td><td class="aks" data-aks="Takalar"></td><td>ta · ka · la</td></tr>
+        <tr><td><i>balla'</i><br><small>rumah</small></td><td class="aks" data-aks="balla'"></td><td>ba · la</td></tr>
+        <tr><td><i>tallu</i><br><small>tiga</small></td><td class="aks" data-aks="tallu"></td><td>ta · lu</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Membaca dari konteks.</b> Pembaca yang menguasai bahasa Makassar melengkapi sendiri bunyi yang tidak ditulis. Dalam latihan membaca di bawah ini, pilihan yang tulisannya sama dengan jawaban tidak ditampilkan.</p></div>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="angka">
+      <div class="latihan-kepala"><h3>1 · Pakai tanda angka?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>2 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Ketik <i>kuku kaki</i> di alat dan lihat di uraian bagian mana yang memakai tanda angka.</p>
+      <a class="tombol" href="../../?teks=kuku%20kaki#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara, ANGKA } = window.AksaraBurung;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const arti = ([, a]) => a ? ` (${a})` : '';
+
+  const ULANG = ['kaki', 'kuku', 'pipi', 'lalu', 'mama', 'papa', 'sisi', 'nenek', 'dadu', 'titik'];
+  const BUKAN = ['buku', 'kopi', 'lima', 'batu', 'Gowa', 'kita', 'Toraja', 'kuda', 'rupa', 'tiga'];
+  latihan(document.getElementById('angka'), {
+    jumlah: 8,
+    buat: () => {
+      const ya = Math.random() < .5, w = pilih(ya ? ULANG : BUKAN);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Apakah ${w} ditulis dengan tanda angka?`,
+        pilihan: [{ isi: 'Ya, pakai tanda angka', benar: ya }, { isi: 'Tidak', benar: !ya }],
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}${ya ? ': konsonan suku kata kedua sama dengan yang pertama.' : ': konsonannya berbeda.'}`
+      };
+    }
+  });
+
+  const KATA = [['kaki'], ['kuku'], ['pipi'], ['lalu'], ['nenek'], ['Makassar'], ['Takalar'], ["balla'", 'rumah'], ['tallu', 'tiga'], ['rumah'], ['mahal'], ['Galesong'], ['Jeneponto'], ['buku']];
+  const ubah = w => {
+    const v = [...w.matchAll(/[aiuoe]/g)], m = pilih(v);
+    if (Math.random() < .4) {
+      const k = [...w.matchAll(/[kgptdnmrlsbj]/g)], p = pilih(k);
+      return w.slice(0, p.index) + pilih(['k', 'g', 'p', 't', 'd', 'n', 'm', 'r', 'l', 's', 'b'].filter(x => x !== p[0])) + w.slice(p.index + 1);
+    }
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'o', 'e'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 120; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="aks" lang="mak-Maka">${aks(w)}</span>`,
+        ket: 'Kata ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}${arti(k)}.`,
+        koreksi: `Belum tepat. Dibaca ${w}${arti(k)}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan aksara Burung untuk ${w}${arti(k)}?`,
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: aks(x), aks: true, benar: x === w })),
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });

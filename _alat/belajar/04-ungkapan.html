@@ -1,0 +1,130 @@
+slug: ungkapan
+nama: Vokal awal dan ungkapan
+label: ungkapan
+nama_panjang: Vokal di awal suku kata, passimbang, dan membaca ungkapan Makassar
+judul: Membaca Ungkapan Makassar dalam Aksara Burung: Siri' na Pacce, Abbulo Sibatang, Ewako
+deskripsi: Pelajaran 4 belajar aksara Burung: huruf a dengan tanda vokal untuk suku kata yang diawali vokal, tanda baca passimbang, dan membaca ungkapan Makassar seperti siri' na pacce, abbulo sibatang, dan ewako, dengan latihan interaktif. Gratis.
+ajarkan: Vokal awal, passimbang, dan membaca ungkapan dalam aksara Burung
+ringkas: Huruf <i>a</i> yang diberi tanda vokal, tanda baca passimbang, lalu membaca ungkapan Makassar.
+h1: Vokal awal dan ungkapan
+lead: Pelajaran terakhir: cara menulis vokal di awal suku kata, tanda baca <b>passimbang</b> <span class="aks">𑻷</span>, lalu membaca ungkapan Makassar yang juga ada di <a href="../../#ungkapan">halaman alih aksara</a>.
+=== isi
+  <section>
+    <h2>Vokal di awal suku kata</h2>
+    <p>Suku kata yang diawali vokal ditulis dengan <b>huruf a</b> <span class="aks">𑻱</span>, diberi tanda vokal bila perlu.</p>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Susunan</th></tr></thead>
+      <tbody>
+        <tr><td><i>ana'</i><br><small>anak</small></td><td class="aks" data-aks="ana'"></td><td>huruf a · na</td></tr>
+        <tr><td><i>rua</i><br><small>dua</small></td><td class="aks" data-aks="rua"></td><td>ra + tanda u · huruf a</td></tr>
+        <tr><td><i>Ewako</i></td><td class="aks" data-aks="Ewako"></td><td>huruf a + tanda é · wa · ka + tanda o</td></tr>
+        <tr><td><i>Sombaopu</i></td><td class="aks" data-aks="Sombaopu"></td><td>sa + tanda o · ba · huruf a + tanda o · pa + tanda u</td></tr>
+      </tbody>
+    </table>
+    <div class="catatan"><p><b>Passimbang dan tanda akhir bagian.</b> Titik, koma, dan tanda baca sejenis ditulis dengan <b>passimbang</b> <span class="aks">𑻷</span>. Akhir sebuah bagian ditandai <span class="aks">𑻸</span>, yang di alat diketik dengan <i>§</i>.</p></div>
+  </section>
+
+  <section>
+    <h2>Ungkapan Makassar</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td><i>Siri' na pacce</i></td><td class="aks" data-aks="Siri' na pacce"></td><td>Harga diri dan rasa pedih atas penderitaan sesama: dua nilai utama orang Makassar.</td></tr>
+        <tr><td><i>Abbulo sibatang</i></td><td class="aks" data-aks="Abbulo sibatang"></td><td>Bersatu seperti sebatang bambu.</td></tr>
+        <tr><td><i>Ewako</i></td><td class="aks" data-aks="Ewako"></td><td>Ayo, maju! Seruan penyemangat.</td></tr>
+      </tbody>
+    </table>
+    <p>Perhatikan <i>pacce</i>: <i>-cc-</i> ditulis sekali, dan <i>e</i> memakai tanda é. Pada <i>Abbulo</i>, suku kata pertama <i>ab-</i> cukup ditulis dengan huruf a.</p>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>1 · Baca tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="arti">
+      <div class="latihan-kepala"><h3>2 · Apa artinya?</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Selesai!</b> Kamu sudah mengenal semua bagian aksara Burung. Sekarang tulis namamu sendiri, lalu jadikan gambar.</p>
+      <a class="tombol" href="../../#alat">Buka alat alih aksara →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara } = window.AksaraBurung;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+
+  const FRASA = [["Siri' na pacce", 'harga diri dan rasa pedih atas penderitaan sesama'], ['Abbulo sibatang', 'bersatu seperti sebatang bambu'], ['Ewako', 'ayo, maju!'],
+    ["ana'", 'anak'], ['rua', 'dua'], ['Sombaopu', 'benteng kerajaan Gowa'], ['Gowa', 'nama kabupaten'], ['Galesong', 'nama tempat di Takalar']];
+  const ubah = w => {
+    const v = [...w.matchAll(/[aiuoe]/g)], m = pilih(v);
+    if (Math.random() < .3) {
+      const k = [...w.matchAll(/[kgptdnmrlsbcw]/g)], p = pilih(k);
+      return w.slice(0, p.index) + pilih(['k', 'g', 'p', 't', 'd', 'n', 'm', 'r', 'l', 's', 'b'].filter(x => x !== p[0])) + w.slice(p.index + 1);
+    }
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'o', 'e'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 120; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+  const panjang = w => w.includes(' ') ? ' panjang' : '';
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const [w, a] = pilih(FRASA);
+      return {
+        kunci: w,
+        soal: `<span class="aks${panjang(w)}" lang="mak-Maka">${aks(w)}</span>`,
+        ket: 'Tulisan ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}: ${a}.`,
+        koreksi: `Belum tepat. Dibaca ${w}: ${a}.`
+      };
+    }
+  });
+
+  const ARTI = FRASA.slice(0, 5);
+  latihan(document.getElementById('arti'), {
+    jumlah: 5,
+    buat: () => {
+      const [w, a] = pilih(ARTI);
+      const lain = acak(ARTI.map(x => x[1]).filter(x => x !== a)).slice(0, 3);
+      return {
+        kunci: w,
+        soal: `<span class="aks${panjang(w)}" lang="mak-Maka">${aks(w)}</span>`,
+        ket: `Dibaca ${w}. Apa artinya?`,
+        pilihan: acak([a, ...lain]).map(x => ({ isi: x, benar: x === a })),
+        pujian: `Benar! ${w} berarti ${a}.`,
+        koreksi: `Belum tepat. ${w} berarti ${a}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const [w] = pilih(FRASA);
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan aksara Burung untuk ${w}?`,
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: aks(x), aks: true, benar: x === w })),
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });

@@ -1,0 +1,124 @@
+slug: tanda-vokal
+nama: Tanda vokal
+label: tanda vokal
+nama_panjang: Tanda vokal: mengganti bunyi a dengan i, u, é, dan o
+judul: Tanda Vokal Aksara Burung: i, u, é, dan o
+deskripsi: Pelajaran 2 belajar aksara Burung: empat tanda vokal i, u, é, dan o, mengapa tidak ada pepet, contoh nama tempat di Sulawesi Selatan, dan latihan interaktif. Gratis.
+ajarkan: Tanda vokal aksara Burung
+ringkas: Hanya empat tanda: <i>i, u, é, o</i>. Bahasa Makassar tidak punya pepet, jadi setiap <i>e</i> dibaca <i>é</i>.
+h1: Tanda vokal
+lead: Untuk mengganti bunyi <i>a</i>, huruf dasar diberi salah satu dari <b>empat tanda vokal</b>. Dari <span class="aks">𑻤</span> <i>ba</i> lahir <span class="aks">𑻤𑻳</span> <i>bi</i>, <span class="aks">𑻤𑻴</span> <i>bu</i>, <span class="aks">𑻤𑻵</span> <i>bé</i>, dan <span class="aks">𑻤𑻶</span> <i>bo</i>.
+=== isi
+  <section>
+    <h2>Dari <i>ba</i> menjadi <i>bi, bu, bé, bo</i></h2>
+    <div class="swara">
+      <div class="huruf"><span class="aks" lang="mak-Maka">𑻤𑻳</span><b>bi</b><small>tanda <i>i</i></small>
+        <div class="contoh-baris"><span class="kata" data-w="lima" data-sorot="𑻳"><i>l<mark>i</mark>ma</i></span><span class="kata" data-w="kita" data-sorot="𑻳"><i>k<mark>i</mark>ta</i></span></div></div>
+      <div class="huruf"><span class="aks" lang="mak-Maka">𑻤𑻴</span><b>bu</b><small>tanda <i>u</i></small>
+        <div class="contoh-baris"><span class="kata" data-w="kuda" data-sorot="𑻴"><i>k<mark>u</mark>da</i></span><span class="kata" data-w="batu" data-sorot="𑻴"><i>bat<mark>u</mark></i></span></div></div>
+      <div class="huruf"><span class="aks" lang="mak-Maka">𑻤𑻵</span><b>bé</b><small>tanda <i>é</i></small>
+        <div class="contoh-baris"><span class="kata" data-w="Bone" data-sorot="𑻵"><i>Bon<mark>e</mark></i></span><span class="kata" data-w="Sulawesi" data-sorot="𑻵"><i>Sulaw<mark>e</mark>si</i></span></div></div>
+      <div class="huruf"><span class="aks" lang="mak-Maka">𑻤𑻶</span><b>bo</b><small>tanda <i>o</i></small>
+        <div class="contoh-baris"><span class="kata" data-w="Gowa" data-sorot="𑻶"><i>G<mark>o</mark>wa</i></span><span class="kata" data-w="kopi" data-sorot="𑻶"><i>k<mark>o</mark>pi</i></span></div></div>
+    </div>
+    <div class="catatan"><p><b>Tidak ada pepet.</b> Bahasa Makassar tidak punya bunyi e pepet, jadi aksara Burung tidak punya tandanya. Setiap <i>e</i> ditulis dengan tanda <i>é</i>, misalnya <i>selamat</i>: <span class="aks" data-aks="selamat"></span>.</p></div>
+  </section>
+
+  <section>
+    <h2>Membaca kata</h2>
+    <table class="banding">
+      <thead><tr><th>Latin</th><th>Aksara</th><th>Susunan</th></tr></thead>
+      <tbody>
+        <tr><td><i>Gowa</i></td><td class="aks" data-aks="Gowa"></td><td>ga + tanda o · wa</td></tr>
+        <tr><td><i>Sulawesi</i></td><td class="aks" data-aks="Sulawesi"></td><td>sa + tanda u · la · wa + tanda é · sa + tanda i</td></tr>
+        <tr><td><i>Toraja</i></td><td class="aks" data-aks="Toraja"></td><td>ta + tanda o · ra · ja</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="latihan-baca">
+    <h2>Latihan</h2>
+    <div class="latihan" id="kenal">
+      <div class="latihan-kepala"><h3>1 · Baca suku katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="baca">
+      <div class="latihan-kepala"><h3>2 · Baca katanya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+    <div class="latihan" id="tulis">
+      <div class="latihan-kepala"><h3>3 · Pilih tulisannya</h3><span class="skor" aria-live="polite"></span></div>
+      <div class="isi-latihan"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="coba">
+      <p><b>Coba sendiri.</b> Tulis nama-nama daerah di Sulawesi Selatan, misalnya <i>Gowa</i>, <i>Bone</i>, atau <i>Toraja</i>.</p>
+      <a class="tombol" href="../../?teks=Gowa%20Bone%20Toraja#alat">Coba di alat →</a>
+    </div>
+  </section>
+=== skrip
+  const { acak } = window.latihan;
+  const { alihAksara, KONS, VOKAL } = window.AksaraBurung;
+  const aks = w => alihAksara(w);
+  const pilih = a => a[Math.floor(Math.random() * a.length)];
+  const arti = ([, a]) => a ? ` (${a})` : '';
+  const HURUF = ['k', 'g', 'p', 'b', 'm', 't', 'd', 'n', 'c', 'j', 'y', 'r', 'l', 'w', 's'];
+  const V = ['i', 'u', 'é', 'o'];
+
+  latihan(document.getElementById('kenal'), {
+    jumlah: 10,
+    buat: () => {
+      const h = pilih(HURUF), v = pilih(V), s = h + v;
+      return {
+        kunci: s,
+        soal: `<span class="aks" lang="mak-Maka">${KONS[h] + VOKAL[v]}</span>`,
+        ket: 'Suku kata ini dibaca…',
+        pilihan: acak([v, ...acak(['a', ...V].filter(x => x !== v)).slice(0, 3)]).map(x => ({ isi: `<i>${h + x}</i>`, benar: x === v })),
+        pujian: `Benar! Dibaca ${s}.`,
+        koreksi: `Belum tepat. Dibaca ${s}.`
+      };
+    }
+  });
+
+  const KATA = [['lima'], ['kita'], ['kuda'], ['batu'], ['Bone'], ['Sulawesi'], ['Gowa'], ['kopi'], ['Toraja'], ['jari'], ['tiga'], ['meja'], ['sore'], ['rupa'], ['bola']];
+  const ubah = w => {
+    const v = [...w.matchAll(/[aiuoe]/g)], m = pilih(v);
+    return w.slice(0, m.index) + pilih(['a', 'i', 'u', 'o', 'e'].filter(x => x !== m[0])) + w.slice(m.index + 1);
+  };
+  const pengecoh = w => {
+    const set = new Map([[aks(w), w]]);
+    for (let i = 0; set.size < 4 && i < 80; i++) { const x = ubah(w); if (!set.has(aks(x))) set.set(aks(x), x); }
+    return [...set.values()].slice(1);
+  };
+
+  latihan(document.getElementById('baca'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="aks" lang="mak-Maka">${aks(w)}</span>`,
+        ket: 'Kata ini dibaca…',
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: `<i>${x}</i>`, benar: x === w })),
+        pujian: `Benar! Dibaca ${w}${arti(k)}.`,
+        koreksi: `Belum tepat. Dibaca ${w}${arti(k)}.`
+      };
+    }
+  });
+
+  latihan(document.getElementById('tulis'), {
+    jumlah: 8,
+    buat: () => {
+      const k = pilih(KATA), w = k[0];
+      return {
+        kunci: w,
+        soal: `<span class="lat">${w}</span>`,
+        ket: `Mana tulisan aksara Burung untuk ${w}?`,
+        pilihan: acak([w, ...pengecoh(w)]).map(x => ({ isi: aks(x), aks: true, benar: x === w })),
+        pujian: `Benar! ${w} ditulis ${aks(w)}.`,
+        koreksi: `Belum tepat. ${w} ditulis ${aks(w)}.`
+      };
+    }
+  });
