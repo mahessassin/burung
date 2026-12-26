@@ -411,7 +411,6 @@ rep("document.fonts.load('400 100px \"Aksara Burung\"', 'ꦗꦮ'),", f"document.
 rep("document.fonts.load('700 100px \"Aksara Burung\"', 'ꦗ'),", f"document.fonts.load('700 100px \"Aksara Burung\"', '{KA}'),")
 rep('<button type="button" id="g-tik-swara" class="aks" title="Aksara murda/swara untuk kata ini" aria-label="Tulis kata ini dengan aksara murda atau swara">ꦄ</button>', '')
 potong("  $('g-tik-swara').addEventListener('click',", "\n", '')
-rep("  window.editorAksara = {\n    muat(src, opsi = {}) {", "  window.editorAksara = {\n    segarkan() { gambar(); },\n    muat(src, opsi = {}) {")
 
 # Sisa: judul, teks umum
 s = s.replace('Alih aksara Jawa', 'Alih aksara Burung').replace('alih aksara Jawa ini', 'alih aksara Burung ini')
